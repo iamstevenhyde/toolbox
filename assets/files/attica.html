@@ -1,63 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attica</title>
+<meta name="description" content="MBA 546 week-1 icebreaker: a three-round pairs game played on two phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="attica-house/house.css">
+<script src="attica-house/house.js"></script>
 <style>
-:root{
-  --paper:#f1ece1; --card:#f8f3e8; --ink:#1d1a14; --soft:#6b6452; --rule:#d6cdb8;
-  --accent:#cf4a1e; --accent-ink:#ffffff; --teal:#2c4a47; --mark:#f6d96b;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#171410; --card:#221e18; --ink:#f1ece1; --soft:#a89f88; --rule:#3a3428;
-    --accent:#e8643a; --accent-ink:#171410; --teal:#7fb0a9; --mark:#6b5a14;
-  }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font:18px/1.5 Georgia,"Times New Roman",serif;min-height:100vh}
-main{max-width:34rem;margin:0 auto;padding:20px 16px 56px}
-h1{font:700 2rem/1.1 Georgia,serif;letter-spacing:-.01em;margin:.2em 0 .1em}
-h2{font:700 1.25rem/1.25 Georgia,serif;margin:1.2em 0 .4em}
-p{margin:.6em 0}
-.mono{font:600 .75rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;margin:14px 0}
-.scene{border-left:4px solid var(--accent)}
-button{font:600 1rem/1.2 system-ui,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);
-  padding:14px 16px;border-radius:10px;cursor:pointer;min-height:48px}
-button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-button.ghost{border-color:var(--rule);color:var(--soft);font-weight:500;min-height:40px;padding:8px 12px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row>button{flex:1 1 9rem}
-.choice b{display:block;font-size:1.1rem;margin-bottom:2px}
-.choice span{font-weight:400;font-size:.9rem;color:var(--soft)}
-table{width:100%;border-collapse:collapse;font:.88rem/1.35 system-ui,sans-serif;margin:.4em 0}
-th,td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
-th{color:var(--soft);font-weight:600}
-td.n{text-align:center;white-space:nowrap}
-.score{display:flex;gap:12px}
-.score div{flex:1;text-align:center;padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
-.score b{display:block;font:700 1.9rem/1 Georgia,serif}
-.lock{font:600 1.05rem/1.4 system-ui,sans-serif}
-.big{font:700 1.5rem/1.2 Georgia,serif}
-mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
-.steps{padding-left:1.2em}
-.steps li{margin:.35em 0}
-.small{font-size:.9rem;color:var(--soft)}
-.foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:10px}
-.sr{position:absolute;left:-9999px}
-@media (prefers-reduced-motion: no-preference){ .card{animation:in .18s ease-out} @keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}} }
+/* Attica: the one world color. Cobalt, for a battery company; distinct from Powder teal, System gold, Night Market plum. */
+:root { --world: #3f5f9e; }
+
+/* what the kit does not cover */
+.eyebrow { font: var(--t-1)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 var(--s2); }
+.scene { border-left: 3px solid var(--line2); }
+.scene p { margin: 0; font-size: var(--t1); }
+.scene p + p { margin-top: var(--s3); }
+
+/* seat pick on Join */
+.seats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.seats .card { text-align: center; padding: var(--s4) var(--s3); }
+.seats .card b { display: block; font: 600 var(--t3)/1.1 var(--font-head); }
+.seats .card small { color: var(--mute); }
+
+/* payoff picture: a 2 by 2 of outcomes, your points big, theirs small */
+.pay { display: grid; grid-template-columns: auto 1fr 1fr; gap: var(--s2); align-items: stretch; }
+.pay .h { font: var(--t-1)/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); align-self: center; }
+.pay .h.col { text-align: center; }
+.pay .h.row { text-align: right; padding-right: var(--s1); }
+.pay .cell { background: var(--card); border: 1px solid var(--line); border-radius: var(--r1); padding: var(--s2); text-align: center; transition: border-color .12s; }
+.pay .cell .me { display: block; font: 600 var(--t3)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.pay .cell .th { display: block; font: var(--t-1)/1.2 var(--font-mono); color: var(--mute); margin-top: var(--s1); }
+.pay .cell.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pay .corner { font: var(--t-1)/1.2 var(--font-mono); color: var(--mute); align-self: end; }
+
+/* the two choices */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.choices .card { padding: var(--s3); }
+.choices .card b { display: block; font: 600 var(--t2)/1.1 var(--font-head); margin-bottom: var(--s1); }
+.choices .card small { display: block; color: var(--mute); line-height: 1.3; }
+
+/* locked-in word */
+.lock { text-align: center; display: grid; gap: var(--s3); align-content: center; }
+.lock .word { font: 600 var(--t5)/1 var(--font-head); letter-spacing: -.02em; margin: 0; }
+.lock .count { display: flex; gap: var(--s3); justify-content: center; }
+.lock .count i { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 600 var(--t1)/1 var(--font-mono); }
+
+/* result mark carries points, not money: ink only, never up/down */
+.result .ring .n.pts { color: var(--ink); }
+
+/* debrief */
+.rounds { display: flex; gap: var(--s2); justify-content: center; }
+.rounds .result { padding: var(--s2) 0; gap: var(--s1); }
+.rounds .result .pct { font-size: .6875rem; }
+.frame p { margin: 0 0 var(--s2); }
+.frame p:last-child { margin: 0; }
+.links td.num { word-break: break-all; font-size: var(--t-1); }
+
+/* projector: show the link under the title on Join */
+.linkline { display: none; }
+html.projector .linkline { display: block; }
+html.projector .screen.narrow { max-width: 34rem; }
 </style>
 </head>
 <body>
-<main id="app" aria-live="polite"></main>
+<div id="app" aria-live="polite"></div>
 
 <script>
 (function(){
+  /* ---- config ---- */
+  var CONFIG = {
+    /* Display only. Attica seeds the wallet and never moves it.
+       TODO(season.js): read the seeded wallet for ?me= from the season backend and pass it here. */
+    wallet: 1000,
+    /* Results hook (integration/attica.md section e). Off by default: no network calls at all.
+       When on, one row is POSTed to the season Supabase REST endpoint at the final screen. */
+    results: { enabled: false, url: "", key: "", table: "attica_results" },
+    /* Season mode (season/README.md). Only switches on with ?season=CODE and a joined session in this browser.
+       Each phone submits only its own move; the server shows the partner's move once both are in and computes points.
+       Without ?season= nothing here runs and the self-report flow below is untouched. */
+    season: { script: "../season/season.js", config: "../supabase/config.js", supabaseUrl: "", anonKey: "", pollMs: 1500 }
+  };
+  var API = null;       /* Season client when in season mode, else null */
+  var pollTimer = null;
+
+  /* ---- game logic: identical to Attica-MTR/attica.html ---- */
   var ROUNDS = 3;
   var PTS = { // mine, theirs -> [my points, their points]
     CC:[2,2], CX:[0,3], XC:[3,0], XX:[1,1]
@@ -66,10 +96,11 @@ mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
   var STORE = "attica-state-v1";
   var app = document.getElementById("app");
   var S = null;
+  var sel = null; /* presentation only: the card tapped but not yet locked */
 
-  function save(){ try{ sessionStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+  function save(){ if(S && S.season) return; try{ sessionStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
   function load(){ try{ return JSON.parse(sessionStorage.getItem(STORE)); }catch(e){ return null; } }
-  function fresh(seat,one){ return {seat:seat||0, one:!!one, round:1, phase:seat?"intro":"picker", mine:[], theirs:[], pending:null}; }
+  function fresh(seat,one,me,pair){ return {seat:seat||0, one:!!one, round:1, phase:seat?"intro":"picker", mine:[], theirs:[], pending:null, me:me||null, pair:pair||null, posted:false}; }
 
   function word(){ return S.seat===1 ? "partner" : "competitor"; }
   function totals(){
@@ -78,26 +109,6 @@ mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
     return [m,t];
   }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-
-  function matrix(){
-    return '<table aria-label="Payoff matrix"><tr><th>You</th><th>Them</th><th class="n">You get</th><th class="n">They get</th></tr>'
-      + '<tr><td>Cooperate</td><td>Cooperate</td><td class="n">2</td><td class="n">2</td></tr>'
-      + '<tr><td>Cooperate</td><td>Compete</td><td class="n">0</td><td class="n">3</td></tr>'
-      + '<tr><td>Compete</td><td>Cooperate</td><td class="n">3</td><td class="n">0</td></tr>'
-      + '<tr><td>Compete</td><td>Compete</td><td class="n">1</td><td class="n">1</td></tr></table>';
-  }
-  function scoreBar(){
-    var t=totals();
-    return '<div class="score" role="group" aria-label="Running totals"><div><span class="mono">You</span><b>'+t[0]+'</b></div><div><span class="mono">Them</span><b>'+t[1]+'</b></div></div>';
-  }
-  function scene(){
-    var w = word();
-    var who = S.seat===1 ? "your potential partner" : "your potential competitor";
-    return '<div class="card scene"><p class="mono">Seat '+S.seat+' &middot; private screen</p>'
-      + '<p>Welcome to the tech industry. You lead an innovative company that has found a way to revolutionize battery technology. '
-      + 'Word just reached you that '+who+' has been developing parallel technology. '
-      + 'Launch timing matters, and you must decide your move before the industry conference in 48 hours.</p></div>';
-  }
 
   var OUTS = {
     1:{XX:"The alliance collapses into a fierce market war. Marketing budgets skyrocket as both companies chase the same share of the market.",
@@ -120,50 +131,205 @@ mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
   };
   function desc(k){ return (S.one?DESC.n:DESC[S.seat])[k]; }
   function outText(key){ return (S.one?OUTS.n:OUTS[S.seat])[key]; }
+  function who(){ return S.seat===1 ? "your potential partner" : "your potential competitor"; }
 
+  /* ---- results hook: only runs when CONFIG.results.enabled ---- */
+  function postResult(){
+    if(!CONFIG.results.enabled || S.posted) return;
+    S.posted = true; save();
+    var t = totals();
+    var row = { student_id:S.me, pair_id:S.pair, seat:S.seat, one_word:S.one,
+      mine:S.mine.join(""), theirs:S.theirs.join(""), my_total:t[0], their_total:t[1] };
+    try{
+      fetch(CONFIG.results.url.replace(/\/$/,"")+"/rest/v1/"+CONFIG.results.table, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "apikey":CONFIG.results.key,
+          "Authorization":"Bearer "+CONFIG.results.key, "Prefer":"return=minimal" },
+        body: JSON.stringify(row)
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  /* ---- season mode: the server is the scorekeeper ---- */
+  function stopPoll(){ if(pollTimer){ clearTimeout(pollTimer); pollTimer=null; } }
+  function schedule(){
+    stopPoll();
+    if(!S || !S.season || ["sload","nopair","wait"].indexOf(S.phase)<0) return;
+    pollTimer = setTimeout(poll, CONFIG.season.pollMs||1500);
+  }
+  function poll(){
+    API.atticaState().then(function(st){ S.net=false; sync(st); }, function(){ if(!S.net){ S.net=true; render(); } }).then(schedule);
+  }
+  function fromServer(st){
+    S.mine = st.rounds.map(function(r){ return r.mine; });
+    S.theirs = st.rounds.map(function(r){ return r.theirs; });
+  }
+  function sync(st){
+    var before = S.phase;
+    if(!st){ S.phase="sload"; }
+    else if(st.pair===false){ S.seat=st.seat||0; S.phase="nopair"; }
+    else {
+      S.seat = st.seat; S.mineAll = st.mine; fromServer(st);
+      if(S.phase==="sload" || S.phase==="nopair"){
+        S.round = Math.min(st.round, ROUNDS);
+        S.phase = st.done ? "final" : st.submitted ? "wait" : (st.round===1 ? "intro" : "choose");
+      } else if(S.phase==="wait" && st.rounds.length >= S.round){
+        S.phase = "result";
+      }
+    }
+    if(S.phase!==before) render();
+  }
+  function submitMove(v){
+    S.pending = v; S.err = ""; S.phase = "wait"; render();
+    API.atticaSubmit(S.round, v).then(null, function(e){
+      if(/already in/.test(e.message)) return;               /* a reload double-tap: the move is in, keep waiting */
+      S.phase = "choose"; S.err = e.message; render();
+    }).then(function(){ if(S.phase==="wait") poll(); });
+  }
+
+  /* ---- shared chrome ---- */
+  function top(roundHTML){
+    return '<header class="top"><span class="mark"><i>A</i><b>Attica</b></span>'
+      + '<div class="round">'+roundHTML+'</div>'
+      + '<div class="wallet"><span class="k">Wallet</span><span class="v">'+House.money(CONFIG.wallet)+'</span><span class="d"></span></div></header>';
+  }
+  function roundLabel(){ return 'Round <b>'+S.round+'</b> of '+ROUNDS; }
+  function status(){
+    var t=totals(), left=ROUNDS-S.mine.length;
+    return '<div class="status"><div class="stat"><span class="v">'+t[0]+'</span><span class="k">you</span></div>'
+      + '<div class="stat"><span class="v">'+t[1]+'</span><span class="k">them</span></div>'
+      + '<div class="stat"><span class="v">'+left+'</span><span class="k">'+(left===1?'round':'rounds')+' left</span></div></div>';
+  }
+  function payGrid(){
+    var cells = [["C","C"],["C","X"],["X","C"],["X","X"]], h='<div class="pay" aria-label="Payoffs">';
+    h += '<div class="corner">you &darr; them &rarr;</div><div class="h col">Cooperate</div><div class="h col">Compete</div>';
+    for(var r=0;r<2;r++){
+      var mine = r===0?"C":"X";
+      h += '<div class="h row">'+NAME[mine]+'</div>';
+      for(var c=0;c<2;c++){
+        var key = cells[r*2+c][0]+cells[r*2+c][1], p=PTS[key];
+        h += '<div class="cell" data-row="'+mine+'"><span class="me">'+p[0]+'</span><span class="th">they get '+p[1]+'</span></div>';
+      }
+    }
+    return h+'</div>';
+  }
+  function ringHTML(i, size){
+    var key=S.mine[i]+S.theirs[i], p=PTS[key];
+    return '<div class="result '+(size||'')+'"><div class="ring"><span class="k">Round '+(i+1)+'</span><span class="n pts">+'+p[0]+'</span><span class="pct">them +'+p[1]+'</span></div></div>';
+  }
+
+  /* ---- screens ---- */
   function render(){
-    var h="";
+    var h="", one=S.one?"w":"";
+    sel = null;
     if(S.phase==="picker"){
-      h = '<p class="mono">Attica</p><h1>Which seat are you?</h1>'
-        + '<p>Your instructor will tell you. Two people sitting together must pick different seats, and you should not compare screens until you are told to.</p>'
-        + '<div class="row"><button class="primary" data-act="seat" data-v="1">Seat 1</button><button class="primary" data-act="seat" data-v="2">Seat 2</button></div>';
+      var base = location.href.split("#")[0].split("?")[0];
+      h = '<div class="screen narrow">' + top('Week <b>1</b>')
+        + '<main class="play stack">'
+        + '<h1 class="title-art">Attica<small>MBA 546 &middot; three rounds &middot; pairs</small></h1>'
+        + '<p class="linkline num mute">'+esc(base)+'</p>'
+        + '<div class="seats"><div class="card pick" data-sel="1"><b>Seat 1</b><small>left phone</small></div>'
+        + '<div class="card pick" data-sel="2"><b>Seat 2</b><small>right phone</small></div></div>'
+        + '<p class="mute small center">Your instructor assigns seats. Pairs take different seats and keep their screens to themselves.</p>'
+        + '</main>'
+        + '<div class="status"><div class="stat"><span class="v">2</span><span class="k">players</span></div><div class="stat"><span class="v">3</span><span class="k">rounds</span></div><div class="stat"><span class="v">4</span><span class="k">minutes</span></div></div>'
+        + '<div class="actions"><button class="btn act" data-act="seat" disabled>Pick a seat</button></div></div>';
     } else if(S.phase==="intro"){
-      h = '<p class="mono">Attica &middot; '+ROUNDS+' rounds</p><h1>Your move</h1>' + scene()
-        + '<p>You and one other person will each play '+ROUNDS+' rounds. Choices are private until you reveal them out loud together. You will keep your own score.</p>'
-        + '<button class="primary" data-act="start">Begin round 1</button>';
+      h = '<div class="screen narrow">' + top('Seat <b>'+S.seat+'</b>')
+        + '<main class="play stack">'
+        + '<div class="draw-title"><span class="k">You are</span><h2>Seat '+S.seat+'</h2></div>'
+        + '<div class="draw"><div class="seat me" style="--i:0"><div class="face">'+S.seat+'</div><b>You</b><small>this phone</small></div>'
+        + '<div class="seat" style="--i:1"><div class="face empty">?</div><b>The other company</b><small>the phone beside you</small></div></div>'
+        + '<div class="card scene"><p class="eyebrow">Seat '+S.seat+' &middot; private screen</p>'
+        + '<p>Welcome to the tech industry. You lead an innovative company that has found a way to revolutionize battery technology. '
+        + 'Word just reached you that '+who()+' has been developing parallel technology. '
+        + 'Launch timing matters, and you must decide your move before the industry conference in 48 hours.</p></div>'
+        + '<p class="mute small center">Three rounds. Your choice stays private until you both say it out loud.</p>'
+        + '</main>'
+        + '<div class="status"><div class="stat"><span class="v">3</span><span class="k">rounds</span></div><div class="stat"><span class="v">2</span><span class="k">options</span></div><div class="stat"><span class="v">9</span><span class="k">max points</span></div></div>'
+        + '<div class="actions"><button class="btn act" data-act="start">Begin round 1</button></div></div>';
     } else if(S.phase==="choose"){
-      h = '<p class="mono">Round '+S.round+' of '+ROUNDS+' &middot; private decision</p><h1>Do not show your screen</h1>'
-        + scoreBar() + '<h2>Payoffs</h2>' + matrix()
-        + '<h2>Your choice</h2><div class="row">'
-        + '<button class="choice" data-act="pick" data-v="C"><b>Cooperate</b><span>'+esc(desc("C"))+'</span></button>'
-        + '<button class="choice" data-act="pick" data-v="X"><b>Compete</b><span>'+esc(desc("X"))+'</span></button></div>';
+      h = '<div class="screen narrow">' + top(roundLabel())
+        + '<main class="play stack">'
+        + '<p class="eyebrow center">'+(S.err?esc(S.err):'Private. Do not show your screen.')+'</p>'
+        + payGrid()
+        + '<div class="choices">'
+        + '<div class="card pick" data-sel="C"><b>Cooperate</b><small>'+esc(desc("C"))+'</small></div>'
+        + '<div class="card pick" data-sel="X"><b>Compete</b><small>'+esc(desc("X"))+'</small></div></div>'
+        + '</main>' + status()
+        + '<div class="actions"><button class="btn act" data-act="pick" disabled>Tap a choice</button></div></div>';
+    } else if(S.phase==="sload" || S.phase==="nopair"){
+      h = '<div class="screen narrow">' + top('Week <b>1</b>')
+        + '<main class="play lock"><span class="k">Attica</span>'
+        + '<h2>'+(S.phase==="nopair"?'You are not on a pair':'Waiting for the draw')+'</h2>'
+        + '<p class="mute">'+(S.phase==="nopair"?'Tell your instructor.':'Your seat appears when pairs are drawn.')+(S.net?' Reconnecting.':'')+'</p></main>'
+        + '<div class="actions"><button class="btn act" disabled>Waiting</button></div></div>';
+    } else if(S.phase==="wait"){
+      h = '<div class="screen narrow">' + top(roundLabel())
+        + '<main class="play lock">'
+        + '<span class="k">Locked in</span><h1 class="word">'+NAME[S.pending||(S.mineAll&&S.mineAll[S.round-1])||"C"]+'</h1>'
+        + '<div class="count"><i>3</i><i>2</i><i>1</i></div>'
+        + '<p class="mute">Look up and say it out loud together.'+(S.net?' Reconnecting.':'')+'</p>'
+        + '</main>' + status()
+        + '<div class="actions"><button class="btn act" disabled>Waiting on your '+word()+'</button></div></div>';
     } else if(S.phase==="reveal"){
-      h = '<p class="mono">Round '+S.round+' of '+ROUNDS+'</p><h1>Locked in</h1>'
-        + '<div class="card"><p class="lock">You chose <b>'+NAME[S.pending]+'</b>. This cannot be changed.</p>'
-        + '<p>Look up from the screen. Count to three out loud together, then each say your choice out loud.</p></div>'
-        + '<button class="primary" data-act="said">We both said it</button>';
+      h = '<div class="screen narrow">' + top(roundLabel())
+        + '<main class="play lock">'
+        + '<span class="k">Locked in</span><h1 class="word">'+NAME[S.pending]+'</h1>'
+        + '<div class="count"><i>3</i><i>2</i><i>1</i></div>'
+        + '<p class="mute">Look up. Count to three together, then each say your choice out loud.</p>'
+        + '</main>' + status()
+        + '<div class="actions"><button class="btn act" data-act="said">We both said it</button></div></div>';
     } else if(S.phase==="enter"){
-      h = '<p class="mono">Round '+S.round+' of '+ROUNDS+'</p><h1>What did your '+word()+' say?</h1>'
-        + '<p>Tap the choice you <em>heard</em>. Do not tap your own again.</p>'
-        + '<div class="row"><button data-act="theirs" data-v="C">They said Cooperate</button><button data-act="theirs" data-v="X">They said Compete</button></div>';
+      h = '<div class="screen narrow">' + top(roundLabel())
+        + '<main class="play stack">'
+        + '<div><h2>What did your '+word()+' say?</h2><p class="mute small">Tap what you heard, not your own choice.</p></div>'
+        + '<div class="choices"><div class="card pick" data-sel="C"><b>Cooperate</b></div><div class="card pick" data-sel="X"><b>Compete</b></div></div>'
+        + '</main>' + status()
+        + '<div class="actions"><button class="btn act" data-act="theirs" disabled>Tap what you heard</button></div></div>';
     } else if(S.phase==="result"){
       var i=S.mine.length-1, key=S.mine[i]+S.theirs[i], p=PTS[key];
-      h = '<p class="mono">Round '+S.round+' of '+ROUNDS+' result</p><h1>'+NAME[S.mine[i]]+' vs. '+NAME[S.theirs[i]]+'</h1>'
-        + '<div class="card"><p>'+esc(outText(key))+'</p><p class="big">You +'+p[0]+' &nbsp; Them +'+p[1]+'</p></div>'
-        + scoreBar()
-        + '<p class="small">Check: your totals should be the mirror image of theirs. If they are not, one of you tapped the wrong choice. Fix it now.</p>'
-        + '<div class="row"><button class="ghost" data-act="fix">I tapped the wrong choice</button></div><p></p>'
-        + '<button class="primary" data-act="next">'+(S.round<ROUNDS?"Begin round "+(S.round+1):"See final score")+'</button>';
+      h = '<div class="screen narrow">' + top(roundLabel())
+        + '<main class="play" style="display:grid;align-content:center">'
+        + '<div class="result lg"><div class="ring"><span class="k">Round '+S.round+'</span><span class="n pts">+'+p[0]+'</span><span class="pct">them +'+p[1]+'</span></div>'
+        + '<p class="why"><b>'+NAME[S.mine[i]]+'</b> vs. <b>'+NAME[S.theirs[i]]+'</b>. '+esc(outText(key))+'</p></div>'
+        + (S.season?'':'<p class="mute small center">Your totals should mirror theirs.</p>')
+        + '</main>' + status()
+        + '<div class="actions">'+(S.season?'':'<button class="btn quiet" data-act="fix">Wrong tap</button>')
+        + '<button class="btn act" data-act="next">'+(S.round<ROUNDS?"Round "+(S.round+1):"Final score")+'</button></div></div>';
     } else if(S.phase==="final"){
       var t=totals();
-      h = '<p class="mono">Attica &middot; finished</p><h1>The simulation is over</h1>' + scoreBar()
-        + '<div class="card"><p>Talk with the other person. What motivated your choices? Were you driven by competition, cooperation, or a mix of both?</p></div>'
-        + '<p>Your instructor will ask for a show of hands. Do not look at each other’s first screen yet.</p>'
-        + '<div class="card" id="frame-box"><button data-act="showframe">Show me my frame</button></div>';
+      h = '<div class="screen narrow">' + top('<b>Final</b>')
+        + '<main class="play stack">'
+        + '<div class="rounds">'+ringHTML(0,'sm')+ringHTML(1,'sm')+ringHTML(2,'sm')+'</div>'
+        + '<div class="table-wrap"><table class="dense"><thead><tr><th>Round</th><th>You</th><th>Them</th><th class="n">You</th><th class="n">Them</th></tr></thead><tbody>';
+      for(var r=0;r<S.mine.length;r++){ var pp=PTS[S.mine[r]+S.theirs[r]]; h += '<tr><td>'+(r+1)+'</td><td>'+NAME[S.mine[r]]+'</td><td>'+NAME[S.theirs[r]]+'</td><td class="n">+'+pp[0]+'</td><td class="n">+'+pp[1]+'</td></tr>'; }
+      h += '</tbody><tfoot><tr><td>Total</td><td></td><td></td><td class="n">'+t[0]+'</td><td class="n">'+t[1]+'</td></tr></tfoot></table></div>'
+        + '<div class="card"><p>Talk with the other person. What drove your choices: competition, cooperation, or a mix?</p>'
+        + '<p class="mute small" style="margin:0">Wait for the show of hands before you replay your game.</p></div>'
+        + ''
+        + '</main>' + status()
+        + '<div class="actions" id="final-actions">'+(S.season?'':'<button class="btn quiet" data-act="restart">Start over</button>')+'<button class="btn act" data-act="history">Replay my game</button></div></div>';
+    } else if(S.phase==="history"){
+      var hs=S.hstep||0, n=2+S.mine.length, body;
+      if(hs===0){
+        body='<p class="eyebrow">What you read</p><p>Welcome to the tech industry. You lead an innovative company that has found a way to revolutionize battery technology. '
+          +'Word just reached you that '+who()+' has been developing parallel technology. '
+          +'Launch timing matters, and you must decide your move before the industry conference in 48 hours.</p>';
+      } else if(hs===1){
+        body='<p class="eyebrow">Your options</p><p><b>Cooperate</b>: '+esc(desc("C"))+'</p><p><b>Compete</b>: '+esc(desc("X"))+'</p>';
+      } else {
+        var r=hs-2, k=S.mine[r]+S.theirs[r], q=PTS[k];
+        body='<p class="eyebrow">Round '+(r+1)+'</p><p><b>'+NAME[S.mine[r]]+'</b> vs. <b>'+NAME[S.theirs[r]]+'</b> &middot; +'+q[0]+' / them +'+q[1]+'</p><p>'+esc(outText(k))+'</p>';
+      }
+      h = '<div class="screen narrow">' + top('<b>Replay</b> '+(hs+1)+' of '+n)
+        + '<main class="play" style="display:grid;align-content:center"><div class="card scene">'+body+'</div>'
+        + '<p class="mute small center">Read it aloud to the person next to you.</p></main>'
+        + '<div class="actions"><button class="btn quiet" data-act="hback">'+(hs===0?"Back to score":"Back")+'</button>'
+        + '<button class="btn act" data-act="hnext">'+(hs<n-1?"Next":"Done")+'</button></div></div>';
     } else if(S.phase==="instructor"){
       h = instructorHTML();
     }
-    h += '<div class="foot row"><button class="ghost" data-act="restart">Start over</button></div>';
     app.innerHTML = h;
     window.scrollTo(0,0);
   }
@@ -175,72 +341,122 @@ mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:3px}
       ["Both compete","the alliance collapses","the truce collapses"],
       ["You compete, they cooperate","a bold break from the alliance","a bold power play"],
       ["You cooperate, they compete","your partner betrays you","your rival outplays you"]];
-    var t='<table><tr><th>Where</th><th>Seat 1</th><th>Seat 2</th></tr>';
+    var t='<table class="dense"><thead><tr><th>Where</th><th>Seat 1</th><th>Seat 2</th></tr></thead><tbody>';
     for(var i=0;i<rows.length;i++) t+='<tr><td>'+rows[i][0]+'</td><td>'+esc(rows[i][1])+'</td><td>'+esc(rows[i][2])+'</td></tr>';
-    return t+'</table>';
+    return t+'</tbody></table>';
   }
   function instructorHTML(){
-    var base = location.href.split("#")[0];
-    return '<p class="mono">Instructor notes &middot; not for students</p><h1>Attica</h1>'
-      + '<p>A four-minute pairs activity. Each pair plays the same three-round game on two separate devices. The payoffs, option order and text length are identical. Only a small set of parallel word pairs differs: one seat is framed around a <b>partner</b> and an alliance, the other around a <b>competitor</b> and a rival.</p>'
-      + '<h2>Links</h2>'
-      + '<p>Give students one of these two links, or have them open the plain link and pick a seat.</p>'
-      + '<table><tr><th>Seat 1 (partner)</th><td><code>'+esc(base)+'#1</code></td></tr><tr><th>Seat 2 (competitor)</th><td><code>'+esc(base)+'#2</code></td></tr></table>'
-      + '<h2>Before you start</h2><ol class="steps">'
-      + '<li>Pair students and assign seats out loud. If both claim Seat 1, the contrast disappears, and nothing on the screen will tell them.</li>'
-      + '<li>Say that choices stay private until the count of three, and that each person types what they <em>heard</em>, never their own choice twice.</li>'
-      + '<li>Do not show or describe the two scenes. The wording is the lesson.</li></ol>'
-      + '<h2>Run of show</h2><table>'
-      + '<tr><th>Step</th><th class="n">Minutes</th></tr>'
-      + '<tr><td>Pair, assign seats, open the page</td><td class="n">1</td></tr>'
-      + '<tr><td>Three rounds (about 40 seconds each)</td><td class="n">2 to 3</td></tr>'
-      + '<tr><td>Tally the room: how many Compete choices?</td><td class="n">1</td></tr>'
-      + '<tr><td>Reveal the frame, then debrief</td><td class="n">5 to 10</td></tr></table>'
-      + '<h2>Reveal</h2><p>After the tally, have students tap <b>Show me my frame</b> and read the phrase aloud to their pair. They will see their counterpart, their two options and so on described in the other seat’s words.</p>' + wordTable() + ''
-      + '<h2>One-word version</h2><p>For a second run, use the links ending in <code>#1w</code> and <code>#2w</code>. Options and outcomes then use identical wording, and only “partner” versus “competitor” in the opening scene differs. Compare how the room splits across the two versions.</p><h2>If it goes wrong</h2><ul class="steps">'
-      + '<li>Totals that do not mirror mean someone tapped the wrong choice. Use <b>I tapped the wrong choice</b>.</li>'
-      + '<li>No devices or no signal: use the two printed handouts from the appendix and a pencil. The game is the same.</li></ul>'
-      + '<p class="small">This page runs entirely in the browser. It sends nothing anywhere and needs no login. Progress is kept in the tab only.</p>';
+    var base = location.href.split("#")[0].split("?")[0];
+    return '<div class="screen">' + top('<b>Instructor</b>')
+      + '<main class="play stack" style="max-width:44rem;margin:0 auto;width:100%">'
+      + '<div><p class="eyebrow">Instructor notes &middot; not for students</p><h1>Attica</h1>'
+      + '<p>Four minutes, in pairs, on two phones. Same payoffs, same option order, same text length. One seat hears <b>partner</b> and an alliance, the other <b>competitor</b> and a rival.</p></div>'
+      + '<div class="card links"><h4>Links</h4><table class="dense"><tbody><tr><th>Seat 1 (partner)</th><td class="num">'+esc(base)+'#1</td></tr><tr><th>Seat 2 (competitor)</th><td class="num">'+esc(base)+'#2</td></tr><tr><th>One-word version</th><td class="num">#1w &middot; #2w</td></tr><tr><th>Projector</th><td class="num">?projector=1</td></tr></tbody></table></div>'
+      + '<div class="card"><h4>Before you start</h4><ol style="margin:0;padding-left:1.2em"><li>Assign seats out loud. Two Seat 1s and the contrast disappears; nothing on screen will say so.</li><li>Choices stay private until the count of three. Each person taps what they <em>heard</em>.</li><li>Do not describe the two scenes. The wording is the lesson.</li></ol></div>'
+      + '<div class="card"><h4>Run of show</h4><table class="dense"><thead><tr><th>Step</th><th class="n">Min</th></tr></thead><tbody><tr><td>Pair, assign seats, open the page</td><td class="n">1</td></tr><tr><td>Three rounds, about 40 seconds each</td><td class="n">2 to 3</td></tr><tr><td>Tally the room: how many Compete choices?</td><td class="n">1</td></tr><tr><td>Reveal the frame, then debrief</td><td class="n">5 to 10</td></tr></tbody></table></div>'
+      + '<div class="card"><h4>Reveal</h4><p>After the tally, students tap <b>Replay my game</b> and read each screen aloud to their pair. The replay never names the frame; they discover it by comparing.</p><div class="table-wrap">' + wordTable() + '</div></div>'
+      + '<div class="card"><h4>If it goes wrong</h4><p>Totals that do not mirror mean a wrong tap: use <b>Wrong tap</b> on the result screen. No devices or no signal: the printed handouts and a pencil, same game.</p>'
+      + '<p class="mute small" style="margin:0">Runs in the browser, no login, progress kept in the tab. The wallet shown is the week-1 seed and never moves. Sends nothing unless the results hook in CONFIG is switched on.</p></div>'
+      + '</main><div class="actions"><button class="btn quiet" data-act="restart">Back to the game</button></div></div>';
   }
 
   function act(a, v){
-    if(a==="seat"){ S=fresh(+v); }
+    if(a==="seat"){ S=fresh(+v, S.one, S.me, S.pair); }
     else if(a==="start"){ S.phase="choose"; }
-    else if(a==="pick"){ S.pending=v; S.phase="reveal"; }
+    else if(a==="pick"){ if(S.season){ submitMove(v); return; } S.pending=v; S.phase="reveal"; }
     else if(a==="said"){ S.phase="enter"; }
     else if(a==="theirs"){ S.mine.push(S.pending); S.theirs.push(v); S.phase="result"; }
     else if(a==="fix"){ S.mine.pop(); S.theirs.pop(); S.phase="enter"; }
-    else if(a==="next"){ if(S.round<ROUNDS){ S.round++; S.pending=null; S.phase="choose"; } else { S.phase="final"; } }
-    else if(a==="restart"){ S=fresh(S.seat,S.one); }
-    else if(a==="showframe"){
-      var w=word();
-      var who = S.seat===1 ? "your potential partner" : "your potential competitor";
-      document.getElementById("frame-box").innerHTML =
-        '<p>In your story, the other company was <b>'+who+'</b>.</p>'
-        + (S.one ? '' : '<p>Your options were described as <b>Cooperate</b> ('+esc(desc("C"))+') and <b>Compete</b> ('+esc(desc("X"))+').</p>')
-        + '<p class="small">Now compare with the person next to you.</p>';
-      return;
-    }
+    else if(a==="next"){ if(S.round<ROUNDS){ S.round++; S.pending=null; S.phase="choose"; } else { S.phase="final"; if(!S.season) postResult(); } }
+    else if(a==="restart"){ if(S.season) return; S=fresh(S.seat,S.one,S.me,S.pair); }
+    else if(a==="history"){ S.hstep=0; S.phase="history"; }
+    else if(a==="hnext"){ if((S.hstep||0) < 1+S.mine.length){ S.hstep++; } else { S.phase="final"; } }
+    else if(a==="hback"){ if(S.hstep>0){ S.hstep--; } else { S.phase="final"; } }
     save(); render();
   }
 
+  /* tap a card: mark it, arm the one action with its label. Locking happens in act(). */
+  function choose(card){
+    var v = card.getAttribute("data-sel");
+    var cards = app.querySelectorAll(".card.pick");
+    for(var i=0;i<cards.length;i++) cards[i].classList.toggle("sel", cards[i]===card);
+    var cells = app.querySelectorAll(".pay .cell");
+    for(var j=0;j<cells.length;j++) cells[j].classList.toggle("sel", cells[j].getAttribute("data-row")===v);
+    sel = v;
+    var b = app.querySelector(".actions .btn.act");
+    if(!b) return;
+    b.disabled = false;
+    if(S.phase==="picker") b.textContent = "Join as Seat "+v;
+    else if(S.phase==="choose") b.textContent = "Lock in "+NAME[v];
+    else if(S.phase==="enter") b.textContent = "They said "+NAME[v];
+  }
+
   app.addEventListener("click", function(e){
+    var c = e.target.closest(".card.pick[data-sel]");
+    if(c){ choose(c); return; }
     var b = e.target.closest("button[data-act]");
-    if(b) act(b.getAttribute("data-act"), b.getAttribute("data-v"));
+    if(!b || b.disabled) return;
+    var a = b.getAttribute("data-act");
+    if(a==="seat"||a==="pick"||a==="theirs"){ if(sel===null) return; act(a, sel); }
+    else act(a, b.getAttribute("data-v"));
   });
 
+  function query(){
+    var q={}; location.search.replace(/^\?/,"").split("&").forEach(function(kv){ var p=kv.split("="); if(p[0]) q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||""); });
+    return q;
+  }
   function boot(){
+    var q = query();
+    if(q.theme) House.theme(q.theme==="auto"?"auto":q.theme);
+    if(q.projector) document.documentElement.classList.add("projector");
     var h = (location.hash||"").replace("#","").toLowerCase();
     if(h==="instructor"){ S={phase:"instructor",seat:0,round:1,mine:[],theirs:[],pending:null}; render(); return; }
     var saved = load();
     var m = /^([12])(w?)$/.exec(h);
     var want = m ? +m[1] : 0, one = !!(m && m[2]);
-    if(saved && saved.phase!=="instructor" && (!want || (saved.seat===want && !!saved.one===one))){ S=saved; }
-    else { S=fresh(want,one); }
+    if(saved && saved.phase!=="instructor" && (!want || (saved.seat===want && !!saved.one===one))){ S=saved; if(q.me) S.me=q.me; if(q.pair) S.pair=q.pair; }
+    else { S=fresh(want,one,q.me,q.pair); }
     save(); render();
   }
-  window.addEventListener("hashchange", boot);
-  boot();
+  /* Season mode needs ?season=CODE, the season script, and a session this browser already holds. Anything missing: standalone. */
+  function seasonBoot(q){
+    var h = (location.hash||"").replace("#","").toLowerCase();
+    if(h==="instructor" || !q.season) return false;
+    if(q.theme) House.theme(q.theme==="auto"?"auto":q.theme);
+    if(q.projector) document.documentElement.classList.add("projector");
+    var o = { seasonCode:q.season, gameSlug:"attica" };
+    if(window.__seasonAdapter) o.adapter = window.__seasonAdapter;
+    else { o.supabaseUrl = CONFIG.season.supabaseUrl || window.SUPA_URL; o.anonKey = CONFIG.season.anonKey || window.SUPA_ANON_KEY; }
+    if(!o.adapter && !o.supabaseUrl) return false;
+    try{ API = window.Season.init(o); }catch(e){ API = null; return false; }
+    if(!API.session()){ API = null; return false; }
+    S = fresh(0, /w$/.test(h), null, null); S.season = true; S.phase = "sload";
+    render(); poll();
+    return true;
+  }
+  function start(){
+    var q = query();
+    if(seasonBoot(q)) return;
+    boot();
+  }
+  window.addEventListener("hashchange", function(){ if(S && S.season) return; boot(); });
+  (function(){
+    var q = query();
+    if(!q.season){ boot(); return; }
+    if(window.Season){ start(); return; }
+    /* Keys come from the git-ignored ../supabase/config.js (same file Bull Market uses); missing file just means standalone. */
+    var cf = document.createElement("script");
+    cf.src = CONFIG.season.config;
+    cf.onload = cf.onerror = function(){ loadSeason(); };
+    document.head.appendChild(cf);
+  })();
+  function loadSeason(){
+    var el = document.createElement("script");
+    el.src = CONFIG.season.script;
+    el.onload = start;
+    el.onerror = function(){ boot(); };
+    document.head.appendChild(el);
+  }
 })();
 </script>
 </body>
